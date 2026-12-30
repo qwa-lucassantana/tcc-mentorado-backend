@@ -1,9 +1,13 @@
 package com.example.demo.service;
 
 import com.example.demo.converter.CandidaturaConverter;
+import com.example.demo.dto.CandidaturaDTO;
+import com.example.demo.entity.Candidatura;
 import com.example.demo.repository.CandidaturaRepository;
 import com.example.demo.validator.CandidaturaValidator;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 @Service
 public class CandidaturaService {
 
@@ -28,8 +32,7 @@ public class CandidaturaService {
         return candidaturaConverter.converterCandidatura();
 
     }
-    public ResponseEntity<> salvarCandidatura(Candidatura candidatura){
-
+    public ResponseEntity<Candidatura> salvarCandidatura(Candidatura candidatura){
         return candidaturaRepository.salvar(candidatura);
     }
 }
